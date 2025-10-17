@@ -1,0 +1,55 @@
+<div class="flex flex-col my-4 items-baseline">
+    <h3 class="font-bold text-base text-black mb-4">Atomic structure and Periodic Table</h3>
+    <h4 class="font-bold text-sm text-black">Description</h4>
+    <p class="text-sm text-gray-500">Figma design and FigJam are two products that, when used together, support your
+        entire design process. While you might begin </p>
+    <button class="mt-2 text-purple-700 font-bold">See more</button>
+</div>
+
+<div class="flex items-center justify-around bg-yellow-50 rounded-xl p-1 border-2 border-amber-700/15">
+    <div *ngFor="let tab of tabs" (click)="setActiveTab(tab.name)"
+        class="flex items-center justify-center flex-1 cursor-pointer py-2 rounded-xl text-black text-sm transition-all duration-300"
+        [ngClass]="{
+      'bg-yellow-400 font-semibold shadow-sm': activeTab === tab.name,
+      ' hover:bg-yellow-100': activeTab !== tab.name
+    }">
+        <span>{{ tab.label }}</span>
+        <span *ngIf="tab.label == 'Todo' &&  pendingCount > 0 "
+            class="ml-2 text-xs font-bold bg-red-500 text-white rounded-full px-2 py-0.5">{{ pendingCount }}</span>
+    </div>
+</div>
+<div class="flex flex-wrap gap-2 mt-3">
+    <app-chips *ngFor="let chip of Chips" [label]="chip" [chipClass]="ChipClasses"></app-chips>
+</div>
+
+<div class="flex flex-col items-center mt-7" *ngIf="isNotFound; else foundItem">
+    <div>
+        <img class="w-48" src="images/not-found.png" alt="not found" srcset="">
+    </div>
+    <h3 class="font-bold text-black text-base mt-5">No WorkItem Added</h3>
+    <p class="text-gray-400 text-sm">As soon as teacher uploads it will come here</p>
+    <button (click)="examType()"
+        class="mt-5 cursor-pointer text-black text-sm transition-all duration-300 bg-white font-semibold w-1/2 text-center py-2 border-2 border-yellow-400 rounded-2xl shadow-[0px_4px_0px_0px_rgba(253,199,0,1)] text-[18px]">Add</button>
+</div>
+
+<ng-template #foundItem>
+    <div class="flex flex-wrap mt-5 gap-4 sm:gap-6">
+        <div class="flex flex-col w-[90px] cursor-pointer" (click)="examDetails(item.Id)" *ngFor="let item of filterExamData">
+            <div class="relative bg-white border-6 border-gray-200 rounded-3xl p-2">
+                <img src="images/exams.svg" alt="" class="w-full" srcset="">
+                <span *ngIf="item.toDo == 'pending'"
+                    class="absolute -bottom-3 left-1/2 transform -translate-x-1/2 px-2 py-1 text-white inline-flex bg-blue-400 rounded-full text-xs">New</span>
+                <span *ngIf="item.toDo == 'pending'" class="absolute top-2 right-2 w-3 h-3 bg-yellow-400 rounded-full"></span>
+            </div>
+            <p class="text-black text-xs text-center mt-2">
+                {{item.title}}
+            </p>
+        </div>
+    </div>
+
+    <button (click)="examType()"
+        class="mt-5 cursor-pointer text-black text-sm transition-all duration-300 bg-white font-semibold w-full text-center py-2 border-2 border-yellow-400 rounded-2xl shadow-[0px_4px_0px_0px_rgba(253,199,0,1)] text-[18px]">
+        + Add More
+    </button>
+
+</ng-template>

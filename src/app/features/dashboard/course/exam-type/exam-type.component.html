@@ -1,0 +1,19 @@
+<div class="fixed inset-0 bg-black/50 flex justify-center items-center z-50">
+    <div class="bg-white rounded-2xl p-6 w-11/12 md:w-1/2 relative">
+        <h2 class="text-xl font-bold mb-4 flex justify-between items-center">
+            Select Type
+            <lucide-angular [img]="XIcon" class="w-4 h-4 bg-gray-400 text-white rounded-full cursor-pointer" (click)="close()">
+            </lucide-angular>
+        </h2>
+
+        <div>
+            <ul>
+                <li class="border-3 border-gray-300 rounded-2xl px-3 py-5 flex gap-3 items-center cursor-pointer" (click)="createExam(2)">
+                    <img src="images/exams.svg" class="w-8" alt="" srcset="">
+                    Online exam
+                </li>
+            </ul>
+        </div>
+
+    </div>
+</div>

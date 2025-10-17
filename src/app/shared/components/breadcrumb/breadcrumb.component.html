@@ -1,0 +1,14 @@
+<li class="inline-flex items-center" *ngIf="data.SlashIcon !== ''; else lastLink ">
+  <a [routerLink]="data.url" class="inline-flex   items-center text-amber-700">
+    <span class="">{{data.text}}</span>
+  </a>
+  <lucide-angular [img]="SlashIcon" [size]="10" class="transform -rotate-12 text-gray-500 mx-1"></lucide-angular>
+</li>
+
+<ng-template #lastLink>
+  <li class="inline-flex items-center">
+    <div class="flex items-center">
+      <span class="  text-gray-500 font-medium">{{data.text}}</span>
+    </div>
+  </li>
+</ng-template>

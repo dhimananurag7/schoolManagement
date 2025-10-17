@@ -1,0 +1,15 @@
+<div class="flex transition duration-300 gap-3 items-center">
+    <div class="w-8 h-8 sm:w-11 sm:h-11 ">
+        <img  [src]="data.image" alt="{{ data.title }}" class="h-8" />
+    </div>
+    <div class="w-full">
+        <div class="flex justify-between">
+            <span class="text-base text-black font-bold">{{data.title}}</span>
+            <span class="px-2 bg-gray-200 text-sm font-medium border-1 border-gray-200 rounded-2xl">{{data.completedCount}}/{{data.totalCount}}</span>
+        </div>
+        <p class="text-xs text-gray-400 hidden sm:block">{{data.subtitle}}</p>
+        <div class="w-full bg-gray-200 rounded-lg h-1 my-1 hidden sm:block">
+            <div class="bg-green-400 h-1 rounded-lg"  [style.width.%]="(data.completedCount / data.totalCount) * 100"></div>
+        </div>
+    </div>
+</div>

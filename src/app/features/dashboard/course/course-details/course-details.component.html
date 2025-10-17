@@ -1,0 +1,35 @@
+<div class="flex w-full flex-col bg-white py-[18px] px-8 gap-3">
+    <app-page-title [title]="title"></app-page-title>
+    <nav class="hidden sm:flex text-sm" aria-label="Breadcrumb">
+        <ol class="inline-flex items-center space-x-1 md:space-x-3">
+            <app-breadcrumb *ngFor="let breadCrumb of breadCrumbs" [data]="breadCrumb"></app-breadcrumb>
+        </ol>
+    </nav>
+</div>
+<div class="bg-gray-100 p-6">
+    <app-progress-bar-card></app-progress-bar-card>
+    <p class="font-bold text-xs text-gray-400 mt-2">by ahmed Al-Farouq, Talha Munir</p>
+    <div class="flex flex-wrap gap-2 mt-2">
+        <app-chips *ngFor="let chip of Chips" [label]="chip" [chipClass]="ChipClasses"></app-chips>
+    </div>
+    <div class="my-5">
+        <div>
+            <h3 class="font-bold text-xl">All topics</h3>
+            <p class="flex gap-2">
+                <span class="text-gray-500 uppercase text-xs">SPRING SEMESTER 2023-2024</span>
+                <lucide-angular [img]="ChevronRightIcon" class="w-4 h-4 bg-yellow-400 text-black rounded-full">
+                </lucide-angular>
+            </p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 my-4 ">
+            <app-topic-card *ngFor="let card of TopicCards" [data]="card"></app-topic-card>
+        </div>
+        <div>
+            <app-week-slider (weekNumbers)="recevieWeek($event)"></app-week-slider>
+        </div>
+        <div>
+            <app-topics-details [weekNumbers]="weeks" [examData]="allExamData"></app-topics-details>
+        </div>
+    </div>
+</div>
+<router-outlet></router-outlet>

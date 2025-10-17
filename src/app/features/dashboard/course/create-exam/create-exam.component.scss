@@ -1,0 +1,13 @@
+@layer utilities {
+  /* Hide calendar icon for Chrome, Edge, Safari */
+  .hide-calendar-icon::-webkit-calendar-picker-indicator {
+    display: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+  }
+
+  /* Firefox (usually no icon, but just in case) */
+  .hide-calendar-icon::-moz-calendar-picker-indicator {
+    display: none;
+  }
+}

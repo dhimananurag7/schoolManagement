@@ -1,0 +1,140 @@
+<div class="fixed inset-0 sm:bg-black/50 flex justify-center items-center z-50 overflow-y sm:p-4">
+  <form class="bg-white sm:rounded-2xl p-6 w-full sm:w-11/12 md:w-1/2 h-full  sm:max-h-[90vh] overflow-y-auto relative"
+    [formGroup]="AddExamForm" (ngSubmit)="onSubmit()">
+    <h2 class="text-xl font-bold mb-4 flex justify-between items-center">
+      {{courseId == '' ? 'Create' : 'Edit'}} Exam
+      <lucide-angular [img]="XIcon" class="w-4 h-4 bg-gray-400 text-white rounded-full cursor-pointer"
+        (click)="close()">
+      </lucide-angular>
+    </h2>
+    <div class="flex flex-row  w-full flex-wrap">
+      <div class="w-full mb-2 px-1">
+        <label class="text-black text-sm font-medium pl-2">
+          <span class="text-red-500">*</span>
+          Title
+        </label>
+        <input type="text" placeholder="Add title of exam" formControlName="title"
+          class="w-full border-2 border-gray-300 px-5 py-3 rounded-xl text-xs" />
+        <div *ngIf="f.title.touched || f.title.dirty" class="text-xs text-red-600 pl-3 mt-1">
+          <div *ngIf="f.title.errors?.['required']">Title is required.</div>
+        </div>
+      </div>
+      <div class="w-full px-1">
+        <label class="text-black text-sm font-medium pl-2">
+          Description
+        </label>
+        <textarea placeholder="Exam description" formControlName="description"
+          class="w-full border-2 border-gray-300 px-5 py-3 rounded-xl text-xs"></textarea>
+        <div *ngIf="f.description.touched || f.description.dirty" class="text-xs text-red-600 pl-3 mt-1">
+          <div *ngIf="f.description.errors?.['maxlength']">Description should not be more thant 500 characters.</div>
+        </div>
+        <p class="text-right text-gray-400 text-xs">0/500</p>
+      </div>
+      <div class="w-1/2 mb-2 px-1 relative">
+        <label class="text-black text-sm font-medium pl-2">
+          <span class="text-red-500">*</span>
+          Start Date
+        </label>
+        <input type="date" placeholder="Select Date" formControlName="startDate"
+          class="w-full border-2 border-gray-300 px-5 py-3 rounded-xl text-xs hide-calendar-icon"
+          (click)="showPicker($event)" />
+        <lucide-angular [img]="CalendarIcon" class="w-4 h-4 text-gray-300 absolute right-2 top-4.5">
+        </lucide-angular>
+        <div *ngIf="f.startDate.touched || f.startDate.dirty" class="text-xs text-red-600 pl-3 mt-1">
+          <div *ngIf="f.startDate.errors?.['required']">Start Date is required.</div>
+        </div>
+      </div>
+      <div class="w-1/2 mb-2 px-1 relative">
+        <label class="text-black text-sm font-medium pl-2">
+          <span class="text-red-500">*</span>
+          Start Time
+        </label>
+        <input type="time" placeholder="Select Time" formControlName="startTime" (click)="showPicker($event)"
+          class="w-full border-2 border-gray-300 px-5 py-3 rounded-xl text-xs hide-calendar-icon" />
+        <lucide-angular [img]="Clock8Icon" class="w-4 h-4 text-gray-300 absolute right-2 top-4.5"></lucide-angular>
+        <div *ngIf="f.startTime.touched || f.startTime.dirty" class="text-xs text-red-600 pl-3 mt-1">
+          <div *ngIf="f.startTime.errors?.['required']">Start Time is required.</div>
+        </div>
+      </div>
+      <div class="w-1/2 mb-2 px-1 relative">
+        <label class="text-black text-sm font-medium pl-2">
+          <span class="text-red-500">*</span>
+          Due Date
+        </label>
+        <input type="date" placeholder="Select Date" formControlName="dueDate" (click)="showPicker($event)"
+          class="w-full border-2 border-gray-300 px-5 py-3 rounded-xl text-xs hide-calendar-icon" />
+        <lucide-angular [img]="CalendarIcon" class="w-4 h-4 text-gray-300 absolute right-2 top-4.5"></lucide-angular>
+        <div *ngIf="f.dueDate.touched || f.dueDate.dirty" class="text-xs text-red-600 pl-3 mt-1">
+          <div *ngIf="f.dueDate.errors?.['required']">Due Date is required.</div>
+        </div>
+        <div *ngIf="AddExamForm.errors?.['dueBeforeStart']" class="text-xs text-red-600 pl-3 mt-1">
+          Due date must be greater than start date
+        </div>
+      </div>
+      <div class="w-1/2 mb-2 px-1 relative">
+        <label class="text-black text-sm font-medium pl-2">
+          <span class="text-red-500">*</span>
+          Due Time
+        </label>
+        <input type="time" placeholder="Select Time" formControlName="dueTime" (click)="showPicker($event)"
+          class="w-full border-2 border-gray-300 px-5 py-3 rounded-xl text-xs hide-calendar-icon" />
+        <lucide-angular [img]="Clock8Icon" class="w-4 h-4 text-gray-300 absolute right-2 top-4.5"></lucide-angular>
+        <div *ngIf="f.dueTime.touched || f.dueTime.dirty" class="text-xs text-red-600 pl-3 mt-1">
+          <div *ngIf="f.dueTime.errors?.['required']">Due Time is required.</div>
+        </div>
+      </div>
+      <div class="w-full mb-2 px-1 relative">
+        <label class="text-black text-sm font-medium pl-2">
+          <span class="text-red-500">*</span>
+          Duration
+        </label>
+        <input type="text" placeholder="e.g 30 min" formControlName="duration"
+          class="w-full border-2 border-gray-300 px-5 py-3 rounded-xl text-xs" />
+        <lucide-angular [img]="Clock8Icon" class="w-4 h-4 text-gray-300 absolute right-2 top-4.5"></lucide-angular>
+        <div *ngIf="f.duration.touched || f.duration.dirty" class="text-xs text-red-600 pl-3 mt-1">
+          <div *ngIf="f.duration.errors?.['required']">Duration is required.</div>
+        </div>
+      </div>
+      <div class="w-full sm:w-1/2 mb-3 px-1 relative">
+        <label class="text-black text-sm font-medium pl-2 mb-2">
+          <span class="text-red-500">*</span>
+          No of attempt
+        </label>
+        <div class="flex gap-3 ">
+          <span
+            class="border-2 border-gray-300 px-3 rounded-lg inline-flex cursor-pointer hover:bg-gray-300 transition-all duration-300"
+            *ngFor="let n of [1, 2, 3, 4, 5, 6]" (click)="selectedAttempts(n)" [ngClass]="{
+                'border-gray-300 hover:bg-gray-300': AddExamForm.get('attempts')?.value !== n,
+                'bg-yellow-400  border-yellow-600 text-black': AddExamForm.get('attempts')?.value === n
+              }">{{n}}</span>
+        </div>
+      </div>
+      <div class="w-full mb-2 px-1">
+        <label class="text-black text-sm font-medium pl-2 mb-2">
+          <span class="text-red-500">*</span>
+          View Correct Answer
+        </label>
+        <div class="flex items-center gap-4">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="radio" formControlName="correctAnswer" value="true"
+              class="w-4 h-4 text-blue-600 accent-blue-500 cursor-pointer">
+            <span class="text-sm">True</span>
+          </label>
+
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="radio" formControlName="correctAnswer" value="false"
+              class="w-4 h-4 text-blue-600 accent-blue-500 cursor-pointer">
+            <span class="text-sm">False</span>
+          </label>
+        </div>
+      </div>
+      <div class="flex w-full justify-end">
+        <button type="submit" [disabled]="AddExamForm.invalid"
+          class="bg-yellow-400 text-black px-5 py-3 rounded-2xl font-bold border-2 border-yellow-200 cursor-pointer 
+         hover:bg-yellow-500 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:bg-gray-300 disabled:text-gray-600 w-full sm:w-auto">
+          {{courseId == '' ? 'Create' : 'Update'}}
+        </button>
+      </div>
+    </div>
+  </form>
+</div>
